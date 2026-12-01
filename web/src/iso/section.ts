@@ -151,5 +151,37 @@ export function makeSection(P: k.Projection, axisZ: number) {
     return out.join('')
   }
 
-  return { at, L, ringPoint, halfRound, backArc, box, onCut, cutRect, band, cutCircle, toothedOut, toothedIn, solid, lever }
+  // Banco: base con halo, patas, ranura, tornillos y placa de identificación.
+  function bench(plan: k.Plan, plateX = plan.x + plan.w / 2 - 22): string {
+    const S = (paths: k.SolidPaths, style: k.SolidStyle = {}) => k.solidSvg(paths, style)
+    const out: string[] = []
+    out.push(`<path class="iso-halo" d="${k.haloOf(plan, -10, 10, P)}"/>`)
+    for (const [x, y] of k.corners(plan, 14)) out.push(S(k.cylinder(x, y, 5, -10, 4, P, 24), { tone: 'lo' }))
+    out.push(S(k.slabOf(plan, -6, 6, P, 8, 1.6), { tone: 'lo' }))
+    out.push(L(k.planOutline(k.insetPlan(plan, 5), 0, P), { tone: 'faint' }))
+    for (const [x, y] of k.corners(plan, 10)) {
+      out.push(L(k.ring(x, y, 2.2, 0, P, 16), { tone: 'lo' }))
+      out.push(k.dotsSvg([at([x, y, 0])], { size: 0.5 }))
+    }
+    const plate = { x: plateX, y: plan.y + plan.d - 15, w: 44, d: 9, r: 1 }
+    out.push(S(k.slabOf(plate, 0, 0.6, P, 3), { tone: 'mid', crease: 'none' }))
+    for (const dy of [2.4, 4.6, 6.8]) {
+      out.push(L(k.lineOnTop([plate.x + 4, plate.y + dy], [plate.x + plate.w - (dy > 6 ? 16 : 4), plate.y + dy], 0.7, P), { tone: 'lo', free: 'end' }))
+    }
+    return out.join('')
+  }
+
+  // Silleta en V bajo una pieza redonda: mitad trasera y su cara de corte.
+  function saddle(x: number, rUnder: number, half = 6, hatch = ''): { back: string; cut: string } {
+    const top = axisZ - rUnder
+    const back = k.solidSvg(box(x - half, x + half, -12, 0, 0, top), { tone: 'lo' })
+    const cut = hatch ? solid(cutRect(x - half, x + half, -axisZ, -rUnder), hatch) : ''
+    return { back, cut }
+  }
+
+  // Líneas de flujo punteadas a lo largo del eje, en el plano de corte.
+  const flowLines = (x0: number, x1: number, radii: number[]) =>
+    radii.map((r) => k.pathOf([onCut(x0, r), onCut(x1, r)])).join('')
+
+  return { at, L, ringPoint, halfRound, backArc, box, onCut, cutRect, band, cutCircle, toothedOut, toothedIn, solid, lever, bench, saddle, flowLines }
 }

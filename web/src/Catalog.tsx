@@ -1,7 +1,11 @@
 import { useMemo, useState, type JSX } from 'react'
 import { categories, products, type Category } from './catalog'
 import { CamlockFigure } from './CamlockFigure'
+import { CrimpFittingFigure } from './CrimpFittingFigure'
 import { HighPressureHoseFigure } from './HighPressureHoseFigure'
+import { KingNippleFigure } from './KingNippleFigure'
+import { SuctionHoseFigure } from './SuctionHoseFigure'
+import { ThreadedNipplesFigure } from './ThreadedNipplesFigure'
 
 // Figuras isométricas por id de producto. Las de válvula y bomba de
 // diafragma (ValveFigure, DiaphragmPumpFigure) ya no corresponden al
@@ -9,6 +13,11 @@ import { HighPressureHoseFigure } from './HighPressureHoseFigure'
 const figures: Record<string, () => JSX.Element> = {
   'manguera-alta-presion-r2at': HighPressureHoseFigure,
   'cople-leva-aluminio': CamlockFigure,
+  'manguera-hidrocarburos-textil': () => <SuctionHoseFigure variant="textil" />,
+  'manguera-hidrocarburos-espiral': () => <SuctionHoseFigure variant="espiral" />,
+  'terminales-hidraulicas': CrimpFittingFigure,
+  'niple-combinado': KingNippleFigure,
+  'niple-roscado': ThreadedNipplesFigure,
 }
 
 export function Catalog() {
