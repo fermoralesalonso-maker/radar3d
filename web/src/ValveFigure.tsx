@@ -75,6 +75,24 @@ function body(): string {
   out.push(L(k.lineOnTop([-6, -30], [6, -30], HANDLE_Z + 6, P), { tone: 'lit' }))
   out.push(D([at([0, 0, HANDLE_Z + 6])], { size: 0.8, tone: 'hi' }))
   out.push(D([at([0, -34, HANDLE_Z + 6]), at([0, 34, HANDLE_Z + 6])], { size: 0.45, tone: 'mid' }))
+  // Tuerca de empaque del vástago, con moleteado y anillo de sello.
+  out.push(S(k.cylinder(0, 0, 11, BODY_H + 8, 5, P, 48, 0.6), { tone: 'mid' }))
+  out.push(L(k.knurl(0, 0, 11, BODY_H + 8, BODY_H + 13, 30, P), { tone: 'lo' }))
+  out.push(L(k.ring(0, 0, 9, BODY_H + 14, P, 40), { tone: 'lo' }))
+  // Collarines de unión entre la pieza de paso y el cuerpo.
+  out.push(S(k.slabOf({ x: -37, y: -17, w: 6, d: 34, r: 2 }, 6, 26, P, 6, 0.6), { tone: 'hi' }))
+  out.push(S(k.slabOf({ x: 31, y: -17, w: 6, d: 34, r: 2 }, 6, 26, P, 6, 0.6), { tone: 'hi' }))
+  // Líneas de costura a lo largo de los tubos, cortadas antes de cada brida.
+  out.push(L(k.lineOnTop([LEFT_PIPE.x + 6, 0], [LEFT_PIPE.x + LEFT_PIPE.w - 6, 0], 28, P), { tone: 'faint' }))
+  out.push(L(k.lineOnTop([RIGHT_PIPE.x + 6, 0], [RIGHT_PIPE.x + RIGHT_PIPE.w - 6, 0], 28, P), { tone: 'faint' }))
+  // Pernos del tope de la palanca y tope de carrera de 90°.
+  out.push(S(k.cylinder(-22, 0, 4, 0, 6, P, 24, 0.4), { tone: 'lo' }))
+  out.push(S(k.slabOf({ x: -26, y: -2, w: 8, d: 4, r: 1 }, 0, 10, P, 3, 0.4), { tone: 'mid' }))
+  out.push(D([at([-22, 0, 6])], { size: 0.4 }))
+  // Pies de la base.
+  for (const [x, y] of k.corners(BASE, 14)) {
+    out.push(S(k.cylinder(x, y, 5, -10, 4, P, 24), { tone: 'lo' }))
+  }
   return out.join('')
 }
 

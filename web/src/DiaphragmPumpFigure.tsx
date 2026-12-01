@@ -85,6 +85,24 @@ function body(): string {
   out.push(S(k.cylinder(0, -34, 6, 0, 10, P, 24, 0.4), { tone: 'mid' }))
   out.push(D([at([-AIR.w / 2 + 6, AIR.y + 6, 52]), at([AIR.w / 2 - 6, AIR.y + 6, 52]), at([-AIR.w / 2 + 6, AIR.y + AIR.d - 6, 52]), at([AIR.w / 2 - 6, AIR.y + AIR.d - 6, 52])], { size: 0.5 }))
 
+  // Anillos de diafragma sobre cada cabezal y válvulas de descarga con manguera.
+  out.push(L(k.ring(HEAD_L[0], HEAD_L[1], 17, HEAD_TOP + 1, P, 48), { tone: 'lo' }))
+  out.push(L(k.ring(HEAD_R[0], HEAD_R[1], 17, HEAD_TOP + 1, P, 48), { tone: 'lo' }))
+  out.push(S(k.cylinder(HEAD_R[0], HEAD_R[1], 8, HEAD_TOP + 22, 4, P, 36, 0.4), { tone: 'hi' }))
+  out.push(S(k.cylinder(HEAD_R[0], HEAD_R[1], 5, HEAD_TOP + 26, 8, P, 28, 0.3), { tone: 'mid' }))
+  out.push(L(k.ring(HEAD_R[0], HEAD_R[1], 9, HEAD_TOP + 22, P, 36), { tone: 'lo' }))
+  // Tuerca de descarga con su tope de barb.
+  out.push(S(k.cylinder(HEAD_L[0], HEAD_L[1], 7, HEAD_TOP + 6, 14, P, 36, 0.5), { tone: 'mid' }))
+  out.push(L(k.knurl(HEAD_L[0], HEAD_L[1], 7, HEAD_TOP + 6, HEAD_TOP + 10, 24, P), { tone: 'lo' }))
+  // Línea de aire: manguera corta desde el puerto de la cámara.
+  out.push(S(k.cylinder(0, -34, 3.2, 10, 10, P, 20, 0.3), { tone: 'faint' }))
+  out.push(D([at([0, -34, 20])], { size: 0.4 }))
+  // Patas bajo la base.
+  for (const [x, y] of k.corners(BASE, 14)) {
+    out.push(S(k.cylinder(x, y, 5, -10, 4, P, 24), { tone: 'lo' }))
+  }
+  // Pernos de la cámara de aire y su cubierta frontal.
+  out.push(L(k.lineOnTop([AIR.x + 6, AIR.y + AIR.d - 4], [AIR.x + AIR.w - 6, AIR.y + AIR.d - 4], 46, P), { tone: 'faint' }))
   return out.join('')
 }
 
