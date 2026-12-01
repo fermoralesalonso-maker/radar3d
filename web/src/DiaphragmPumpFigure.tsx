@@ -37,15 +37,14 @@ function head(cx: number, cy: number, withOutlet: boolean): string {
   out.push(D(
     Array.from({ length: 8 }, (_, i) => {
       const a = (i / 8) * Math.PI * 2
-      return [cx + Math.cos(a) * 23, cy + Math.sin(a) * 23, HEAD_TOP + 6] as k.Point3
+      return [cx + Math.cos(a) * 23, cy + Math.sin(a) * 23, HEAD_TOP] as k.Point3
     }),
     { size: 0.45, tone: 'mid' },
   ))
   if (withOutlet) {
-    // Válvula de descarga: cuerpo cilíndrico, brida y tubo de salida.
-    out.push(S(k.cylinder(cx, cy, 9, HEAD_TOP + 6, 16, P, 40, 0.6), { tone: 'hi' }))
+    // Válvula de descarga: brida de asiento abajo, cuerpo cilíndrico encima.
     out.push(S(k.cylinder(cx, cy, 13, HEAD_TOP + 6, 3, P, 40, 0.4), { tone: 'mid' }))
-    out.push(L(k.ring(cx, cy, 13, HEAD_TOP + 9, P, 40), { tone: 'lo' }))
+    out.push(S(k.cylinder(cx, cy, 9, HEAD_TOP + 9, 13, P, 40, 0.6), { tone: 'hi' }))
   }
   return out.join('')
 }
@@ -55,6 +54,9 @@ function body(): string {
   out.push(`<path class="iso-halo" d="${k.haloOf(BASE, -10, 10, P)}"/>`)
 
   // Base con tornillos en las esquinas y placa de identificación.
+  for (const [x, y] of k.corners(BASE, 14)) {
+    out.push(S(k.cylinder(x, y, 5, -10, 4, P, 24), { tone: 'lo' }))
+  }
   out.push(S(k.slabOf(BASE, -6, 6, P, 8, 1.6), { tone: 'lo' }))
   out.push(L(k.planOutline(k.insetPlan(BASE, 5), 0, P), { tone: 'faint' }))
   for (const [x, y] of k.corners(BASE, 10)) {
@@ -65,44 +67,34 @@ function body(): string {
   out.push(S(k.slabOf(plate, 0, 0.6, P, 3), { tone: 'mid', crease: 'none' }))
   out.push(L(k.lineOnTop([plate.x + 4, plate.y + 3.5], [plate.x + plate.w - 4, plate.y + 3.5], 0.7, P), { tone: 'lo' }))
 
-  // Cabezales de fluido (izquierdo con entrada, derecho con salida).
-  out.push(head(HEAD_L[0], HEAD_L[1], false))
-  out.push(head(HEAD_R[0], HEAD_R[1], true))
-
-  // Tubos de entrada y brida de succión.
-  out.push(S(k.slabOf(INLET_PIPE, 8, 14, P, 6, 1), { tone: 'mid' }))
+  // Orden de pintado de atrás hacia adelante: el observador mira desde +x, +y.
+  // Brida y tubo de succión (lo más lejano), luego el cabezal izquierdo.
   out.push(S(k.slabOf(INLET_FLANGE, 4, 24, P, 6, 0.8), { tone: 'hi' }))
-  out.push(D([[INLET_FLANGE.x - 0.1, -10, 12], [INLET_FLANGE.x - 0.1, 10, 12], [INLET_FLANGE.x - 0.1, -10, 26], [INLET_FLANGE.x - 0.1, 10, 26]], { size: 0.45 }))
-
-  // Cámara de aire central.
-  out.push(S(k.slabOf(AIR, 6, 46, P, 8, 1.6), { tone: 'mid' }))
-  out.push(L(k.planOutline(k.insetPlan(AIR, 4), 52, P), { tone: 'faint' }))
-  out.push(S(k.cylinder(0, 0, 14, 52, 8, P, 48, 0.8), { tone: 'hi', lit: true }))
-  out.push(L(k.knurl(0, 0, 14, 52, 60, 36, P), { tone: 'lo' }))
-  out.push(L(k.lineOnTop([-8, 0], [8, 0], 61, P), { tone: 'mid' }))
-
-  // Válvulas de aire, tapas y tornillería de la cámara.
-  out.push(S(k.cylinder(0, -34, 6, 0, 10, P, 24, 0.4), { tone: 'mid' }))
-  out.push(D([at([-AIR.w / 2 + 6, AIR.y + 6, 52]), at([AIR.w / 2 - 6, AIR.y + 6, 52]), at([-AIR.w / 2 + 6, AIR.y + AIR.d - 6, 52]), at([AIR.w / 2 - 6, AIR.y + AIR.d - 6, 52])], { size: 0.5 }))
-
-  // Anillos de diafragma sobre cada cabezal y válvulas de descarga con manguera.
-  out.push(L(k.ring(HEAD_L[0], HEAD_L[1], 17, HEAD_TOP + 1, P, 48), { tone: 'lo' }))
-  out.push(L(k.ring(HEAD_R[0], HEAD_R[1], 17, HEAD_TOP + 1, P, 48), { tone: 'lo' }))
-  out.push(S(k.cylinder(HEAD_R[0], HEAD_R[1], 8, HEAD_TOP + 22, 4, P, 36, 0.4), { tone: 'hi' }))
-  out.push(S(k.cylinder(HEAD_R[0], HEAD_R[1], 5, HEAD_TOP + 26, 8, P, 28, 0.3), { tone: 'mid' }))
-  out.push(L(k.ring(HEAD_R[0], HEAD_R[1], 9, HEAD_TOP + 22, P, 36), { tone: 'lo' }))
-  // Tuerca de descarga con su tope de barb.
+  out.push(S(k.slabOf(INLET_PIPE, 8, 14, P, 6, 1), { tone: 'mid' }))
+  out.push(head(HEAD_L[0], HEAD_L[1], false))
+  out.push(L(k.ring(HEAD_L[0], HEAD_L[1], 17, HEAD_TOP + 6.1, P, 48), { tone: 'lo' }))
+  // Tuerca de cierre del cabezal izquierdo, moleteada.
   out.push(S(k.cylinder(HEAD_L[0], HEAD_L[1], 7, HEAD_TOP + 6, 14, P, 36, 0.5), { tone: 'mid' }))
   out.push(L(k.knurl(HEAD_L[0], HEAD_L[1], 7, HEAD_TOP + 6, HEAD_TOP + 10, 24, P), { tone: 'lo' }))
-  // Línea de aire: manguera corta desde el puerto de la cámara.
-  out.push(S(k.cylinder(0, -34, 3.2, 10, 10, P, 20, 0.3), { tone: 'faint' }))
-  out.push(D([at([0, -34, 20])], { size: 0.4 }))
-  // Patas bajo la base.
-  for (const [x, y] of k.corners(BASE, 14)) {
-    out.push(S(k.cylinder(x, y, 5, -10, 4, P, 24), { tone: 'lo' }))
-  }
-  // Pernos de la cámara de aire y su cubierta frontal.
-  out.push(L(k.lineOnTop([AIR.x + 6, AIR.y + AIR.d - 4], [AIR.x + AIR.w - 6, AIR.y + AIR.d - 4], 46, P), { tone: 'faint' }))
+
+  // Cámara de aire central, con perilla moleteada (pieza resaltada) y pernos.
+  out.push(S(k.slabOf(AIR, 6, 46, P, 8, 1.6), { tone: 'mid' }))
+  out.push(L(k.planOutline(k.insetPlan(AIR, 4), 52, P), { tone: 'faint' }))
+  out.push(D([at([-AIR.w / 2 + 6, AIR.y + 6, 52]), at([AIR.w / 2 - 6, AIR.y + 6, 52]), at([-AIR.w / 2 + 6, AIR.y + AIR.d - 6, 52]), at([AIR.w / 2 - 6, AIR.y + AIR.d - 6, 52])], { size: 0.5 }))
+  out.push(S(k.cylinder(0, 0, 14, 52, 8, P, 48, 0.8), { tone: 'hi', lit: true }))
+  out.push(L(k.knurl(0, 0, 14, 52, 60, 36, P), { tone: 'lo' }))
+  out.push(L(k.lineOnTop([-8, 0], [8, 0], 60, P), { tone: 'mid' }))
+
+  // Puerto de aire en el frente de la cámara, con su conexión rápida.
+  out.push(S(k.cylinder(0, AIR.y + AIR.d + 6, 6, 0, 10, P, 24, 0.4), { tone: 'mid' }))
+  out.push(S(k.cylinder(0, AIR.y + AIR.d + 6, 3.2, 10, 8, P, 20, 0.3), { tone: 'hi' }))
+  out.push(D([at([0, AIR.y + AIR.d + 6, 18])], { size: 0.4 }))
+
+  // Cabezal derecho (el más cercano) con válvula de descarga y barb.
+  out.push(head(HEAD_R[0], HEAD_R[1], true))
+  out.push(S(k.cylinder(HEAD_R[0], HEAD_R[1], 8, HEAD_TOP + 22, 4, P, 36, 0.4), { tone: 'hi' }))
+  out.push(L(k.ring(HEAD_R[0], HEAD_R[1], 9, HEAD_TOP + 22, P, 36), { tone: 'lo' }))
+  out.push(S(k.cylinder(HEAD_R[0], HEAD_R[1], 5, HEAD_TOP + 26, 8, P, 28, 0.3), { tone: 'mid' }))
   return out.join('')
 }
 
