@@ -1,10 +1,13 @@
 import { useMemo, useState, type JSX } from 'react'
 import { categories, products, type Category } from './catalog'
+import { HighPressureHoseFigure } from './HighPressureHoseFigure'
 
 // Figuras isométricas por id de producto. Las de válvula y bomba de
 // diafragma (ValveFigure, DiaphragmPumpFigure) ya no corresponden al
 // catálogo de FEMO; quedan en el repo para reutilizarse.
-const figures: Record<string, () => JSX.Element> = {}
+const figures: Record<string, () => JSX.Element> = {
+  'manguera-alta-presion-r2at': HighPressureHoseFigure,
+}
 
 export function Catalog() {
   const [active, setActive] = useState<Category | 'Todos'>('Todos')
