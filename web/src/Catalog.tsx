@@ -1,5 +1,6 @@
 import { useMemo, useState, type JSX } from 'react'
 import { categories, products, type Category } from './catalog'
+import { CamlockFigure } from './CamlockFigure'
 import { HighPressureHoseFigure } from './HighPressureHoseFigure'
 
 // Figuras isométricas por id de producto. Las de válvula y bomba de
@@ -7,6 +8,7 @@ import { HighPressureHoseFigure } from './HighPressureHoseFigure'
 // catálogo de FEMO; quedan en el repo para reutilizarse.
 const figures: Record<string, () => JSX.Element> = {
   'manguera-alta-presion-r2at': HighPressureHoseFigure,
+  'cople-leva-aluminio': CamlockFigure,
 }
 
 export function Catalog() {
