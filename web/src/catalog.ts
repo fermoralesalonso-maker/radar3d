@@ -1,11 +1,12 @@
-export type Category = 'Seguridad' | 'Herramientas' | 'Fluidos' | 'Ferretería' | 'Medición'
+export type Category = 'Hidrocarburos' | 'Alta presión' | 'Conexiones' | 'Niples'
 
 export interface Spec {
   label: string
   value: string
 }
 
-// Modelo de referencia con datos tomados de la ficha técnica del fabricante.
+// Modelo de referencia con datos tomados de la ficha del fabricante o de un
+// distribuidor que la publica.
 export interface Reference {
   brand: string
   model: string
@@ -23,208 +24,120 @@ export interface Product {
   reference?: Reference
 }
 
-// Catálogo de muestra. Los modelos de referencia son productos de línea
-// comercial con amplia distribución en México; no hay datos de ventas que
-// confirmen que sean los más vendidos. Los precios se confirman con FEMO.
-// Las especificaciones vienen de las fichas del fabricante y pueden cambiar.
+// Líneas que vende FEMO: mangueras y conexiones para succión y descarga de
+// hidrocarburos, niples y mangueras de alta presión. Los modelos de referencia
+// son productos de fabricantes reconocidos con ficha pública; FEMO confirma
+// marca, medida y precio de lo que surte. Las especificaciones pueden cambiar.
 export const products: Product[] = [
   {
-    id: 'guantes-nitrilo',
-    name: 'Guantes de nitrilo',
-    category: 'Seguridad',
-    summary: 'Guantes desechables para manejo de químicos ligeros, aceites y grasas.',
-    uses: ['Mantenimiento', 'Laboratorio', 'Limpieza industrial'],
+    id: 'manguera-hidrocarburos-textil',
+    name: 'Manguera de succión y descarga para hidrocarburos',
+    category: 'Hidrocarburos',
+    summary: 'Manguera para trasvase de aceite y combustibles refinados en pipas y tanques, apta para succión y descarga.',
+    uses: ['Autotanques', 'Trasvase de combustible', 'Campos petroleros'],
     reference: {
-      brand: 'Truper',
-      model: 'GU-852A (código 19454), talla mediana',
+      brand: 'Parker',
+      model: 'Wildcatter serie 7216E',
       specs: [
-        { label: 'Material', value: 'Nitrilo azul, libre de polvo' },
-        { label: 'Presentación', value: 'Caja con 100 piezas' },
-        { label: 'Tallas en la línea', value: 'CH, M y XL' },
+        { label: 'Presión máxima de trabajo', value: '150 psi (1 MPa)' },
+        { label: 'Vacío', value: '29 inHg' },
+        { label: 'Diámetro interior', value: '25 a 100 mm' },
+        { label: 'Refuerzo', value: 'Capas textiles con hélice de alambre' },
+        { label: 'Temperatura', value: 'Hasta 180 °F (82 °C)' },
       ],
-      source: 'Ficha técnica Truper',
+      source: 'Ficha Parker serie 7216E',
+      url: 'https://ph.parker.com/us/es/tank-truck-hose-translite-series-7216e',
     },
   },
   {
-    id: 'lentes-seguridad',
-    name: 'Lentes de seguridad',
-    category: 'Seguridad',
-    summary: 'Lentes de policarbonato con protección lateral contra impactos y partículas.',
-    uses: ['Corte y esmerilado', 'Taller', 'Planta'],
+    id: 'manguera-hidrocarburos-espiral',
+    name: 'Manguera para hidrocarburos con espiral de acero',
+    category: 'Hidrocarburos',
+    summary: 'Manguera de succión y descarga con espiral de acero, que conserva su diámetro en succión, y trencilla de cobre para disipar la estática.',
+    uses: ['Descarga por gravedad', 'Succión de combustible', 'Estaciones de servicio'],
     reference: {
-      brand: 'Truper',
-      model: 'Classic LEN-2000-P, ajustables',
+      brand: 'Dicsa',
+      model: 'Serie para hidrocarburos',
       specs: [
-        { label: 'Norma declarada', value: 'ANSI Z87.1' },
-        { label: 'Certificado', value: 'La ficha indica que no está disponible' },
+        { label: 'Presión de trabajo', value: '10 bar (150 psi)' },
+        { label: 'Presión de ruptura', value: '30 bar (450 psi)' },
+        { label: 'Refuerzo', value: 'Textiles de alta tenacidad, espiral de acero y trencilla electrostática de cobre' },
+        { label: 'Cubierta', value: 'Resistente a hidrocarburos' },
       ],
-      source: 'Ficha técnica Truper',
+      source: 'Catálogo industrial Dicsa',
+      url: 'https://dicsaes.com/sites/default/files/2025-10/Catalogo_Industrial_ES.pdf',
     },
   },
   {
-    id: 'casco-industrial',
-    name: 'Casco industrial',
-    category: 'Seguridad',
-    summary: 'Casco de polietileno con suspensión ajustable para uso en obra y planta.',
-    uses: ['Construcción', 'Almacén', 'Planta'],
+    id: 'manguera-alta-presion-r2at',
+    name: 'Manguera hidráulica de alta presión, dos mallas',
+    category: 'Alta presión',
+    summary: 'Manguera hidráulica con dos mallas de alambre de acero para sistemas de alta presión en maquinaria y equipo industrial.',
+    uses: ['Maquinaria pesada', 'Sistemas hidráulicos', 'Equipo agrícola'],
     reference: {
-      brand: 'Truper',
-      model: 'CAS-A amarillo (código 14294)',
+      brand: 'Parker',
+      model: '302 (SAE 100R2AT / EN 853 2SN)',
       specs: [
-        { label: 'Material', value: 'Polietileno de alta densidad' },
-        { label: 'Clase', value: 'E, protección hasta 20,000 V' },
-        { label: 'Normas declaradas', value: 'NOM-115-STPS y ANSI/ISEA Z89.1' },
+        { label: 'Normas', value: 'SAE 100R2 tipo AT, EN 853 2SN, ISO 1436-1 2SN' },
+        { label: 'Presión de trabajo', value: '1/4": 5,800 psi · 3/8": 4,700 psi · 1/2": 4,000 psi · 3/4": 3,100 psi · 1": 2,400 psi' },
+        { label: 'Factor de seguridad', value: '4:1 (ruptura contra trabajo)' },
+        { label: 'Radio mínimo de curvatura', value: '1/2": 7" · 1": 12"' },
       ],
-      source: 'Ficha técnica Truper',
-      url: 'https://truper.com/ficha_merca/ficha-print.php?code=14294',
+      source: 'Ficha Parker 302; presiones por medida a 72 °F según distribuidor',
+      url: 'https://ph.parker.com/us/en/parker-worldwide-hydraulic-hose-302',
     },
   },
   {
-    id: 'taladro-percutor',
-    name: 'Taladro percutor',
-    category: 'Herramientas',
-    summary: 'Taladro de uso rudo con modo percutor para concreto, madera y metal.',
-    uses: ['Instalaciones', 'Mantenimiento', 'Construcción'],
+    id: 'terminales-hidraulicas',
+    name: 'Conexiones prensables para manguera hidráulica',
+    category: 'Alta presión',
+    summary: 'Terminales para armar ensambles de manguera de alta presión a la medida.',
+    uses: ['Ensambles a la medida', 'Reparación de mangueras', 'Mantenimiento'],
+  },
+  {
+    id: 'cople-leva-aluminio',
+    name: 'Coples rápidos tipo leva (camlock) de aluminio',
+    category: 'Conexiones',
+    summary: 'Acoplamientos rápidos de leva y ranura para conectar y desconectar mangueras de succión y descarga sin herramienta.',
+    uses: ['Autotanques', 'Carga y descarga', 'Trasvase de líquidos'],
     reference: {
-      brand: 'Truper',
-      model: 'Rotomartillo Pro 1/2" de 750 W (código 14658)',
+      brand: 'Norma A-A-59326',
+      model: 'Coples de leva y ranura, compatibles con Dixon',
       specs: [
-        { label: 'Potencia', value: '750 W' },
-        { label: 'Velocidad', value: '0 a 3,100 rpm' },
-        { label: 'Golpes por minuto', value: '0 a 50,000' },
-        { label: 'Perforación máxima', value: '1/2" en concreto y metal, 1" en madera' },
+        { label: 'Prueba hidrostática', value: 'Al menos 300 psig de 1/2" a 4", sin fuga ni deformación por 5 min' },
+        { label: 'Presión de trabajo', value: '250 psi a 72 °F en medidas de 1/2" y 3/4" (aluminio anodizado)' },
+        { label: 'Restricción', value: 'No usar con aire ni gas comprimido' },
       ],
-      source: 'Ficha técnica Truper',
-      url: 'https://truper.com/ficha_merca/ficha-print.php?code=14658',
+      source: 'Norma A-A-59326D y listados de McMaster-Carr',
+      url: 'https://www.mcmaster.com/products/metal-cam-and-groove-hose-couplings',
     },
   },
   {
-    id: 'llave-impacto',
-    name: 'Llave de impacto neumática',
-    category: 'Herramientas',
-    summary: 'Llave de impacto para apriete y aflojado de tornillería de alto par.',
-    uses: ['Llantas', 'Armado de estructuras', 'Mantenimiento de equipo'],
+    id: 'niple-combinado',
+    name: 'Niple combinado (espiga × rosca NPT)',
+    category: 'Niples',
+    summary: 'Niple con espiga para manguera en un extremo y rosca macho NPT en el otro, para mangueras de succión y descarga de aceite.',
+    uses: ['Armado de mangueras', 'Autotanques', 'Conexión a tubería'],
     reference: {
-      brand: 'Truper',
-      model: 'Llave de impacto neumática 1/2" (código 11187)',
+      brand: 'Dixon',
+      model: 'King, series ST (acero al carbón) y RST (inoxidable 316)',
       specs: [
-        { label: 'Par máximo', value: '400 lb-ft (542 N·m)' },
-        { label: 'Consumo de aire', value: '4.4 CFM a 90 psi' },
+        { label: 'Medidas', value: '1/2" a 8"' },
+        { label: 'Materiales', value: 'Acero al carbón natural o zincado, latón, inoxidable 316, aluminio y nylon' },
+        { label: 'Restricciones', value: 'No para vapor; de 1 1/4" en adelante, no para aire ni nitrógeno' },
+        { label: 'Presión de trabajo', value: 'Depende de la manguera y la abrazadera; consultar al fabricante' },
       ],
-      source: 'Ficha técnica Truper',
-      url: 'https://www.truper.com/ficha_merca/ficha-print.php?code=11187',
+      source: 'Catálogo Dixon y distribuidores',
+      url: 'https://firstsupply.com/Product/DIXST40',
     },
   },
   {
-    id: 'juego-dados',
-    name: 'Juego de dados y llaves',
-    category: 'Herramientas',
-    summary: 'Juego de vasos y llaves en acero cromo-vanadio, con estuche organizador.',
-    uses: ['Taller', 'Mantenimiento', 'Uso general'],
-  },
-  {
-    id: 'bomba-diafragma',
-    name: 'Bomba de diafragma',
-    category: 'Fluidos',
-    summary: 'Bomba autocebante de doble diafragma para trasvase de líquidos, con operación neumática.',
-    uses: ['Trasvase de químicos', 'Drenaje', 'Procesos de planta'],
-    reference: {
-      brand: 'Graco',
-      model: 'Husky 1050 neumática, conexión 1"',
-      specs: [
-        { label: 'Caudal máximo', value: '189 l/min (50 gpm)' },
-        { label: 'Presión máxima de fluido', value: '8.6 bar (125 psi)' },
-        { label: 'Desplazamiento', value: '0.64 l por ciclo, hasta 280 ciclos/min' },
-        { label: 'Succión', value: '4.9 m en seco, 8.8 m en húmedo' },
-        { label: 'Sólidos', value: 'Hasta 3.2 mm' },
-      ],
-      source: 'Ficha técnica Graco Husky 1050',
-    },
-  },
-  {
-    id: 'manguera-industrial',
-    name: 'Manguera industrial reforzada',
-    category: 'Fluidos',
-    summary: 'Manguera de refuerzo textil y cubierta resistente a la abrasión, por metro.',
-    uses: ['Aire comprimido', 'Agua', 'Líquidos de proceso'],
-  },
-  {
-    id: 'valvula-bola',
-    name: 'Válvula de bola',
-    category: 'Fluidos',
-    summary: 'Válvula de bola de latón, roscable, para líneas de agua, aire y otros fluidos compatibles.',
-    uses: ['Control de flujo', 'Líneas de agua', 'Instalaciones'],
-    reference: {
-      brand: 'Truper',
-      model: 'ESRO-1/2X alta presión (código 49475)',
-      specs: [
-        { label: 'Medida', value: '1/2" (13 mm), rosca 1/2"-14 NPT' },
-        { label: 'Presión máxima', value: '600 psi (4,137 kPa)' },
-        { label: 'Materiales', value: 'Cuerpo de latón niquelado, esfera de latón, empaques de PTFE' },
-      ],
-      source: 'Ficha técnica Truper',
-    },
-  },
-  {
-    id: 'tornilleria-surtida',
-    name: 'Tornillería surtida',
-    category: 'Ferretería',
-    summary: 'Caja surtida de tornillos, tuercas y rondanas de acero galvanizado.',
-    uses: ['Montaje', 'Mantenimiento', 'Reparaciones'],
-  },
-  {
-    id: 'cinta-aislante',
-    name: 'Cinta aislante eléctrica',
-    category: 'Ferretería',
-    summary: 'Cinta de vinilo para aislamiento y sellado en instalaciones eléctricas de baja tensión.',
-    uses: ['Instalaciones eléctricas', 'Reparaciones', 'Identificación de cables'],
-    reference: {
-      brand: '3M',
-      model: 'Scotch Super 33+',
-      specs: [
-        { label: 'Aislamiento', value: 'Primario, hasta 600 V' },
-        { label: 'Espesor', value: '0.18 mm (7 mil)' },
-        { label: 'Uso', value: 'Interior y exterior, resistente a rayos UV' },
-        { label: 'Certificaciones', value: 'UL, CSA y VDE' },
-      ],
-      source: 'Ficha técnica 3M',
-      url: 'https://www.3m.com/3M/en_US/p/d/b10014694/',
-    },
-  },
-  {
-    id: 'candado-seguridad',
-    name: 'Candado de seguridad',
-    category: 'Ferretería',
-    summary: 'Candado de acero laminado con arco endurecido, para bloqueo de equipos.',
-    uses: ['Bloqueo y etiquetado', 'Almacén', 'Puertas de servicio'],
-  },
-  {
-    id: 'multimetro-digital',
-    name: 'Multímetro digital',
-    category: 'Medición',
-    summary: 'Multímetro de voltaje, corriente y resistencia con pantalla digital.',
-    uses: ['Diagnóstico eléctrico', 'Mantenimiento', 'Automatización'],
-    reference: {
-      brand: 'Truper',
-      model: 'MUT-39 profesional (código 10402)',
-      specs: [
-        { label: 'Medición', value: 'RMS verdadero' },
-        { label: 'Voltaje CD', value: '200 mV a 1,000 V' },
-        { label: 'Voltaje CA', value: '2 V a 750 V' },
-        { label: 'Norma', value: 'NOM-001-SCFI' },
-        { label: 'Tamaño y peso', value: '18.8 × 8.8 × 5.4 cm, 330 g' },
-      ],
-      source: 'Ficha técnica Truper',
-      url: 'https://www.truper.com/ficha_merca/ficha-print.php?code=10402',
-    },
-  },
-  {
-    id: 'manometro',
-    name: 'Manómetro de carátula',
-    category: 'Medición',
-    summary: 'Manómetro de carátula con conexión roscada, para líneas de aire y fluidos compatibles.',
-    uses: ['Compresores', 'Líneas de proceso', 'Calibración básica'],
+    id: 'niple-roscado',
+    name: 'Niples de acero roscados NPT',
+    category: 'Niples',
+    summary: 'Niples de tubo de acero con rosca NPT en ambos extremos, en varias longitudes.',
+    uses: ['Conexión a tubería', 'Instalaciones', 'Mantenimiento'],
   },
 ]
 
-export const categories: Category[] = ['Seguridad', 'Herramientas', 'Fluidos', 'Ferretería', 'Medición']
+export const categories: Category[] = ['Hidrocarburos', 'Alta presión', 'Conexiones', 'Niples']

@@ -1,12 +1,10 @@
 import { useMemo, useState, type JSX } from 'react'
 import { categories, products, type Category } from './catalog'
-import { DiaphragmPumpFigure } from './DiaphragmPumpFigure'
-import { ValveFigure } from './ValveFigure'
 
-const figures: Record<string, () => JSX.Element> = {
-  'valvula-bola': ValveFigure,
-  'bomba-diafragma': DiaphragmPumpFigure,
-}
+// Figuras isométricas por id de producto. Las de válvula y bomba de
+// diafragma (ValveFigure, DiaphragmPumpFigure) ya no corresponden al
+// catálogo de FEMO; quedan en el repo para reutilizarse.
+const figures: Record<string, () => JSX.Element> = {}
 
 export function Catalog() {
   const [active, setActive] = useState<Category | 'Todos'>('Todos')
@@ -23,7 +21,7 @@ export function Catalog() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">Catálogo</h2>
-          <p className="mt-1 text-sm text-slate-600">Productos industriales para compra minorista.</p>
+          <p className="mt-1 text-sm text-slate-600">Mangueras, conexiones y niples para hidrocarburos y alta presión.</p>
         </div>
         <div role="group" aria-label="Filtrar por categoría" className="flex flex-wrap gap-2">
           {chips.map((chip) => {
