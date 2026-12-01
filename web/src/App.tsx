@@ -1,3 +1,4 @@
+import { Catalog } from './Catalog'
 import { PumpFigure } from './PumpFigure'
 
 const specs = [
@@ -100,6 +101,10 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <div className="mt-14">
+          <Catalog />
+        </div>
 
         <section id="contacto" className="mx-auto my-14 max-w-6xl scroll-mt-6 px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-slate-800 px-6 py-10 text-white sm:px-10">
