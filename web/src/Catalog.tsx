@@ -68,6 +68,36 @@ export function Catalog() {
                 </li>
               ))}
             </ul>
+            {product.reference ? (
+              <div className="mt-4 border-t border-slate-200 pt-3">
+                <p className="text-xs font-medium text-slate-500">
+                  Modelo de referencia:{' '}
+                  <span className="text-slate-800">
+                    {product.reference.brand} {product.reference.model}
+                  </span>
+                </p>
+                <dl className="mt-2 space-y-1 text-xs">
+                  {product.reference.specs.map((spec) => (
+                    <div key={spec.label} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2">
+                      <dt className="text-slate-500">{spec.label}</dt>
+                      <dd className="text-slate-800">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-2 text-xs text-slate-400">
+                  Fuente:{' '}
+                  {product.reference.url ? (
+                    <a href={product.reference.url} target="_blank" rel="noreferrer" className="underline hover:text-slate-600">
+                      {product.reference.source}
+                    </a>
+                  ) : (
+                    product.reference.source
+                  )}
+                </p>
+              </div>
+            ) : (
+              <p className="mt-4 border-t border-slate-200 pt-3 text-xs text-slate-500">Especificaciones por confirmar.</p>
+            )}
             <div className="mt-auto flex items-center justify-between gap-3 pt-5">
               <span className="text-sm text-slate-500">Precio por confirmar</span>
               <a
