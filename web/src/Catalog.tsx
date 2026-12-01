@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { categories, products, type Category } from './catalog'
+import { ValveFigure } from './ValveFigure'
 
 export function Catalog() {
   const [active, setActive] = useState<Category | 'Todos'>('Todos')
@@ -43,6 +44,11 @@ export function Catalog() {
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((product) => (
           <li key={product.id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
+            {product.id === 'valvula-bola' && (
+              <div className="-mx-2 mb-3 rounded-lg bg-slate-50 p-2">
+                <ValveFigure />
+              </div>
+            )}
             <span className="text-xs font-medium uppercase tracking-wide text-emerald-700">{product.category}</span>
             <h3 className="mt-1 text-base font-semibold">{product.name}</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{product.summary}</p>
