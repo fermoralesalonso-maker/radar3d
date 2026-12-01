@@ -1,6 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type JSX } from 'react'
 import { categories, products, type Category } from './catalog'
+import { DiaphragmPumpFigure } from './DiaphragmPumpFigure'
 import { ValveFigure } from './ValveFigure'
+
+const figures: Record<string, () => JSX.Element> = {
+  'valvula-bola': ValveFigure,
+  'bomba-diafragma': DiaphragmPumpFigure,
+}
 
 export function Catalog() {
   const [active, setActive] = useState<Category | 'Todos'>('Todos')
@@ -44,9 +50,12 @@ export function Catalog() {
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((product) => (
           <li key={product.id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
-            {product.id === 'valvula-bola' && (
+            {figures[product.id] && (
               <div className="-mx-2 mb-3 rounded-lg bg-slate-50 p-2">
-                <ValveFigure />
+                {(() => {
+                  const Figure = figures[product.id]
+                  return <Figure />
+                })()}
               </div>
             )}
             <span className="text-xs font-medium uppercase tracking-wide text-emerald-700">{product.category}</span>
